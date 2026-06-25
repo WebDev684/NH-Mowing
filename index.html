@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NH Mowing | Premium Lawn Care & Maintenance Mansfield, VIC</title>
+    <meta name="description" content="Professional Lawn Mowing, Edging & Clean-Ups in Mansfield, Victoria. Reliable, local, and dedicated yard maintenance by Noah. Get your free quote today!">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS CUSTOM PROPERTIES (THEME) --- */
+        :root {
+            --primary-dark: #1B5E20;
+            --primary-bright: #4CAF50;
+            --primary-light: #E8F5E9;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --border-radius-sm: 8px;
+            --border-radius-md: 16px;
+            --border-radius-lg: 24px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --max-width: 1200px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        input, textarea, select {
+            font-family: inherit;
+            outline: none;
+        }
+
+        /* --- REUSABLE UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-bg {
+            background-color: var(--bg-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-weight: 700;
+            border-radius: var(--border-radius-md);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-bright);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(27, 94, 32, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        /* Scroll Animation States */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: transparent;
+            transition: var(--transition-smooth);
+            padding: 20px 0;
+        }
+
+        .header.sticky {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            padding: 12px 0;
+        }
+
+        .header.sticky .logo-text, .header.sticky .nav-link {
+            color: var(--text-dark);
+        }
+
+        .header.sticky .nav-link:hover {
+            color: var(--primary-bright);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--primary-bright);
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-bright);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .header.sticky .hamburger {
+            color: var(--text-dark);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(11, 38, 13, 0.7), rgba(11, 38, 13, 0.5)), 
+                        url('https://images.unsplash.com/photo-1533460004989-cef01064af7e?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            color: var(--white);
+            padding-top: 120px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-headline {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-subheadline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 36px;
+            max-width: 540px;
+            font-weight: 400;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .trust-badge i {
+            color: var(--primary-bright);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-widget-container {
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .floating-badge {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 32px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 280px;
+            text-align: center;
+            border-left: 6px solid var(--primary-bright);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .badge-age {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .badge-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .badge-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-img-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 100%;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-img {
+            transform: scale(1.08);
+        }
+
+        .service-icon-tag {
+            position: absolute;
+            bottom: -24px;
+            right: 24px;
+            background-color: var(--primary-bright);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+            z-index: 2;
+        }
+
+        .service-content {
+            padding: 40px 24px 30px 24px;
+        }
+
+        .service-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            padding: 40px 30px;
+            background-color: var(--white);
+            border-radius: var(--border-radius-lg);
+            border-bottom: 4px solid transparent;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition-smooth);
+        }
+
+        .why-card:hover {
+            border-bottom-color: var(--primary-bright);
+            transform: translateY(-4px);
+        }
+
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+
+        .why-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .why-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img-container {
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 500px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow);
+        }
+
+        .about-experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 24px;
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .about-experience-badge h4 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-bright);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .about-p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        /* --- BEFORE & AFTER SLIDER --- */
+        .slider-center-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            user-select: none;
+        }
+
+        .slider-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .img-before {
+            background: url('https://images.unsplash.com/photo-1584467541268-b040f83be3fd?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+        }
+
+        .img-after {
+            background: url('https://images.unsplash.com/photo-1533460004989-cef01064af7e?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+            width: 50%;
+            z-index: 2;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background-color: var(--white);
+            z-index: 3;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-bright);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            pointer-events: none;
+            font-size: 0.9rem;
+        }
+
+        .slider-label {
+            position: absolute;
+            bottom: 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 4;
+        }
+
+        .label-before { left: 20px; }
+        .label-after { right: 20px; }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 280px;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--box-shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(27, 94, 32, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-icon {
+            color: var(--white);
+            font-size: 1.5rem;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-icon {
+            transform: translateY(0);
+        }
+
+        /* LIGHTBOX SYSTEM */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-img {
+            max-width: 85%;
+            max-height: 80vh;
+            border-radius: var(--border-radius-sm);
+            transform: scale(0.9);
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            padding: 36px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(0,0,0,0.01);
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .reviewer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .review-source {
+            color: #DB4437; /* Google Red */
+            font-size: 1.25rem;
+        }
+
+        .stars {
+            color: #FFB300;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        /* --- SERVICE AREA SECTION --- */
+        .area-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .area-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .area-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--white);
+            padding: 16px 20px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--box-shadow);
+            font-weight: 600;
+        }
+
+        .area-item i {
+            color: var(--primary-bright);
+        }
+
+        .map-mock {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e0f2f1 0%, #c8e6c9 100%);
+            border-radius: var(--border-radius-lg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            border: 4px solid var(--white);
+        }
+
+        .map-graphic {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            background-image: radial-gradient(circle, var(--primary-dark) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .map-radial-zone {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 260px;
+            height: 260px;
+            background-color: rgba(76, 175, 80, 0.2);
+            border: 2px dashed var(--primary-bright);
+            border-radius: 50%;
+            animation: pulse-zone 3s infinite;
+        }
+
+        @keyframes pulse-zone {
+            0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.6; }
+        }
+
+        .map-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            text-align: center;
+            z-index: 5;
+        }
+
+        .map-marker i {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .map-label {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            margin-top: 4px;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* --- QUOTE FORM SECTION --- */
+        .form-center-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow);
+        }
+
+        .quote-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group-full {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--bg-light);
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius-md);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            background-color: var(--white);
+            border-color: var(--primary-bright);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            height: 140px;
+        }
+
+        .form-btn-wrapper {
+            grid-column: span 2;
+            margin-top: 10px;
+        }
+
+        .form-btn-wrapper .btn {
+            width: 100%;
+        }
+
+        /* --- FINAL CTA SECTION --- */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0D260F 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1533460004989-cef01064af7e?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+            opacity: 0.08;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-desc {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--white);
+        }
+
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 39, 67, 0.4);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #0B1A0C;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 80px 0 30px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-title {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .footer-desc {
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-bright);
+            transform: translateX(4px);
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .contact-info-item i {
+            color: var(--primary-bright);
+            margin-top: 4px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-bright);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 1024px) {
+            .hero-headline { font-size: 3.2rem; }
+            .about-grid, .area-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-img { height: 400px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 70px 0; }
+            .hero { min-height: auto; padding: 140px 0 80px 0; }
+            .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero-headline { font-size: 2.6rem; }
+            .hero-widget-container { justify-content: center; }
+            .floating-badge { max-width: 100%; width: 100%; }
+            .section-title { font-size: 2rem; }
+            .form-center-container { padding: 30px 20px; }
+            .quote-form { grid-template-columns: 1fr; }
+            .form-group-full { grid-column: span 1; }
+            .form-btn-wrapper { grid-column: span 1; }
+            
+            /* Mobile Navigation */
+            .hamburger { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 100px 40px;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                transition: var(--transition-smooth);
+                z-index: 999;
+                gap: 24px;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-link { color: var(--text-dark); font-size: 1.1rem; }
+            .header:not(.sticky) .hamburger { color: var(--white); }
+            .nav-actions .btn { display: none; } /* Hide raw button on mobile header */
+        }
+
+        @media (max-width: 480px) {
+            .hero-headline { font-size: 2.2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .comparison-slider { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid degrad fa-seedling logo-icon"></i>
+                <span class="logo-text">NH Mowing</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#why-choose" class="nav-link">Why Choose Us</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-primary">Get Free Quote</a>
+                <button class="hamburger" id="menuToggle" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1 class="hero-headline">Keeping Lawns Neat & Tidy</h1>
+                <p class="hero-subheadline">Professional Lawn Mowing, Edging & Clean-Ups in Mansfield, Victoria.</p>
+                <div class="hero-badges">
+                    <div class="trust-badge"><i class="fa-solid fa-check"></i> Reliable</div>
+                    <div class="trust-badge"><i class="fa-solid fa-check"></i> Local</div>
+                    <div class="trust-badge"><i class="fa-solid fa-check"></i> Affordable</div>
+                    <div class="trust-badge"><i class="fa-solid fa-check"></i> Quality Work</div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get Free Quote</a>
+                    <a href="#services" class="btn btn-outline">View Services</a>
+                </div>
+            </div>
+            <div class="hero-widget-container">
+                <div class="floating-badge">
+                    <div class="badge-age">13</div>
+                    <div class="badge-title">Years Old</div>
+                    <div class="badge-desc">Young, Dedicated, Reliable & Hardworking Local Entrepreneur.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-bg" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">What We Do</span>
+                <h2 class="section-title">Premium Lawn Care Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1533460004989-cef01064af7e?auto=format&fit=crop&q=80&w=500" alt="Lawn Mowing" class="service-img" loading="lazy">
+                        <div class="service-icon-tag"><i class="fa-solid fa-scissors"></i></div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Lawn Mowing</h3>
+                        <p class="service-desc">Precision mowing utilizing top-tier commercial machinery for clean, perfectly striped cuts across any yard size.</p>
+                    </div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?auto=format&fit=crop&q=80&w=500" alt="Edging" class="service-img" loading="lazy">
+                        <div class="service-icon-tag"><i class="fa-solid fa-bezier-curve"></i></div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Precision Edging</h3>
+                        <p class="service-desc">Crisp, sharp, structural borders alongside pathways, driveways, and garden areas for that flawless finish.</p>
+                    </div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1617104551722-3b2d51366400?auto=format&fit=crop&q=80&w=500" alt="Garden Clean Ups" class="service-img" loading="lazy">
+                        <div class="service-icon-tag"><i class="fa-solid fa-broom"></i></div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Garden Clean-Ups</h3>
+                        <p class="service-desc">Complete removal of leaves, small debris, twigs, and overgrown green waste to return pristine structure to your space.</p>
+                    </div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558905617-15456d508455?auto=format&fit=crop&q=80&w=500" alt="General Maintenance" class="service-img" loading="lazy">
+                        <div class="service-icon-tag"><i class="fa-solid fa-hand-holding-hand"></i></div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Yard Maintenance</h3>
+                        <p class="service-desc">Ongoing property care configurations mapped to match changing seasonal requirements throughout the standard year calendar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="why-choose">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Why Choose Us</span>
+                <h2 class="section-title">The NH Mowing Guarantee</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h3 class="why-title">Reliable Service</h3>
+                    <p class="why-desc">We arrive exactly when scheduled. No missed appointments, no surprises, just consistent execution.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h3 class="why-title">Attention To Detail</h3>
+                    <p class="why-desc">We clean up thoroughly post-job, ensuring clean driveways and spotless pathways before leaving.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                    <h3 class="why-title">Local Mansfield Operation</h3>
+                    <p class="why-desc">Proudly based right here in Mansfield, servicing our local neighborhood with a neighborly approach.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-tags"></i></div>
+                    <h3 class="why-title">Affordable Pricing</h3>
+                    <p class="why-desc">Highly premium quality output priced properly to remain highly competitive and value-focused.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-bg" id="about">
+        <div class="container about-grid">
+            <div class="about-img-container reveal">
+                <img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&q=80&w=600" alt="Noah - NH Mowing" class="about-img" loading="lazy">
+                <div class="about-experience-badge">
+                    <h4>100%</h4>
+                    <p>Dedicated Local</p>
+                </div>
+            </div>
+            <div class="about-text reveal">
+                <span class="tag">Meet Your Operator</span>
+                <h2 class="section-title" style="margin-bottom: 10px;">About NH Mowing</h2>
+                <h3>Hi, I'm Noah.</h3>
+                <p class="about-p">I am a young and hardworking lawn care professional based right here in Mansfield, Victoria. I take genuine personal pride in making structural landscapes look their absolute finest while providing highly reliable, premium quality execution for every local client.</p>
+                <p class="about-p">Whether your property needs a simple regular recurring lawn cut, precision edge trimming, or a full complete garden tidy-up, I treat every single block precisely as if it were my own. Thanks for supporting local trade!</p>
+                <a href="#contact" class="btn btn-primary" style="margin-top: 10px;">Book A Session</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Transformations</span>
+                <h2 class="section-title">See The Visual Results</h2>
+            </div>
+            <div class="slider-center-container reveal">
+                <div class="comparison-slider" id="slider">
+                    <div class="slider-img img-before"></div>
+                    <div class="slider-img img-after" id="afterImg"></div>
+                    <div class="slider-handle" id="sliderHandle">
+                        <div class="slider-button"><i class="fa-solid fa-arrows-left-right"></i></div>
+                    </div>
+                    <span class="slider-label label-before">Before</span>
+                    <span class="slider-label label-after">After</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-bg" id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Our Work portfolio</span>
+                <h2 class="section-title">Recent Yard Projects</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1533460004989-cef01064af7e?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1533460004989-cef01064af7e?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1617104551722-3b2d51366400?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1617104551722-3b2d51366400?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1558905617-15456d508455?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1558905617-15456d508455?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1569428034239-f9565e32e224?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1569428034239-f9565e32e224?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+                <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1584467541268-b040f83be3fd?auto=format&fit=crop&q=80&w=1000">
+                    <img src="https://images.unsplash.com/photo-1584467541268-b040f83be3fd?auto=format&fit=crop&q=80&w=400" alt="Lawn Care Portfolio" loading="lazy">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus gallery-icon"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged Portfolio View">
+    </div>
+
+    <section class="section" id="reviews">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Testimonials</span>
+                <h2 class="section-title">Google Reviews Value</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="review-top">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">SM</div>
+                            <div>
+                                <h4 class="reviewer-name">Sarah Mitchell</h4>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Mansfield Local</p>
+                            </div>
+                        </div>
+                        <i class="fa-brands fa-google review-source"></i>
+                    </div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Noah is an absolute champion. Incredible response time, completely friendly attitude, and he transformed our massively overgrown front lawn effortlessly. Highest recommendation!"</p>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-top">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">JD</div>
+                            <div>
+                                <h4 class="reviewer-name">John Davies</h4>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Merrijig Property Owner</p>
+                            </div>
+                        </div>
+                        <i class="fa-brands fa-google review-source"></i>
+                    </div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Fantastic structural clean-up job. Noah cleaned away everything thoroughly, trimmed down exact boundaries cleanly, and left our lawns striping perfectly. Incredible standards for any age group!"</p>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-top">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">RB</div>
+                            <div>
+                                <h4 class="reviewer-name">Rebecca Boyd</h4>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Mansfield Resident</p>
+                            </div>
+                        </div>
+                        <i class="fa-brands fa-google review-source"></i>
+                    </div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Punctual, highly organized, and pricing quotes match execution transparently. It's incredibly refreshing dealing with an enthusiastic, hardworking young entrepreneur like Noah."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-bg" id="service-area">
+        <div class="container area-grid">
+            <div class="area-content reveal">
+                <span class="tag">Our Region</span>
+                <h2 class="section-title">Proudly Serving Mansfield & Surrounding Areas</h2>
+                <p style="color: var(--text-muted); margin-top: 16px;">We currently provide standard premium routes throughout the following regional locations regularly:</p>
+                <div class="area-list">
+                    <div class="area-item"><i class="fa-solid fa-location-dot"></i> Mansfield</div>
+                    <div class="area-item"><i class="fa-solid fa-location-dot"></i> Bonnie Doon</div>
+                    <div class="area-item"><i class="fa-solid fa-location-dot"></i> Merrijig</div>
+                    <div class="area-item"><i class="fa-solid fa-location-dot"></i> Maindample</div>
+                    <div class="area-item"><i class="fa-solid fa-location-dot"></i> Delatite</div>
+                </div>
+            </div>
+            <div class="map-container reveal">
+                <div class="map-mock">
+                    <div class="map-graphic"></div>
+                    <div class="map-radial-zone"></div>
+                    <div class="map-marker">
+                        <i class="fa-solid fa-location-pin"></i>
+                        <div class="map-label">NH Mowing Service Zone</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Get In Touch</span>
+                <h2 class="section-title">Request A Free Quote</h2>
+            </div>
+            <div class="form-center-container reveal">
+                <form class="quote-form" id="quoteForm">
+                    <div>
+                        <label class="form-label" for="name">Your Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Noah Smith" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="0400 000 000" required>
+                    </div>
+                    <div class="form-group-full">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group-full">
+                        <label class="form-label" for="service">Service Required</label>
+                        <select id="service" class="form-control" required>
+                            <option value="" disabled selected>Select a service option...</option>
+                            <option value="mowing">Lawn Mowing & Maintenance</option>
+                            <option value="edging">Precision Borders / Edging</option>
+                            <option value="cleanup">Full Garden Cleanup</option>
+                            <option value="combo">Complete Premium Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group-full">
+                        <label class="form-label" for="message">Property Notes / Message</label>
+                        <textarea id="message" class="form-control" placeholder="Tell us about your yard size, grass condition, or specific instructions..." required></textarea>
+                    </div>
+                    <div class="form-btn-wrapper">
+                        <button type="submit" class="btn btn-primary">Send Instant Quote Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-content">
+            <h2 class="cta-title">Need Your Lawn Looking Its Best?</h2>
+            <p class="cta-desc">Get in touch today for a free, no-obligation premium structural landscape estimation breakdown.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get Free Quote</a>
+                <a href="https://instagram.com" target="_blank" class="btn btn-instagram"><i class="fa-brands fa-instagram"></i> Message On Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#home" class="logo" style="margin-bottom: 16px;">
+                    <i class="fa-solid fa-seedling logo-icon"></i>
+                    <span class="logo-text" style="color:var(--white);">NH Mowing</span>
+                </a>
+                <p class="footer-desc">Premium local property preservation and complete mowing solutions operating across Mansfield and immediate neighboring sectors.</p>
+                <div class="footer-socials">
+                    <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home" class="footer-link">Home</a></li>
+                    <li><a href="#services" class="footer-link">Services</a></li>
+                    <li><a href="#why-choose" class="footer-link">Why Choose Us</a></li>
+                    <li><a href="#about" class="footer-link">About</a></li>
+                    <li><a href="#gallery" class="footer-link">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#services" class="footer-link">Lawn Mowing</a></li>
+                    <li><a href="#services" class="footer-link">Precision Edging</a></li>
+                    <li><a href="#services" class="footer-link">Clean-Ups</a></li>
+                    <li><a href="#services" class="footer-link">Yard Upkeep</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Contact Information</h3>
+                <div class="contact-info-list">
+                    <div class="contact-info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Mansfield, Victoria, Australia</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>quotes@nhmowing.com.au</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fa-solid fa-hashtag"></i>
+                        <span>@NH.Mowing.Mansfield</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NH Mowing. All Rights Reserved. Professional Local Australian Trade Asset Layout.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. STICKY HEADER INTERACTION
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+            });
+
+            // 2. MOBILE HAMBURGER MENU MODAL TOGGLE
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const isOpened = navMenu.classList.contains('active');
+                menuToggle.innerHTML = isOpened ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            });
+
+            // Close mobile menu when clicking a navigation reference item link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                });
+            });
+
+            // 3. SMOOTH SCROLL REVEAL SCROLL ANIMATION
+            const revealElements = document.querySelectorAll('.reveal');
+            const activeReveal = () => {
+                const revealPoint = 130;
+                revealElements.forEach(element => {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - revealPoint) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', activeReveal);
+            activeReveal(); // Execute instantly on boot initialization
+
+            // 4. INTERACTIVE BEFORE & AFTER SLIDER COMPONENT
+            const slider = document.getElementById('slider');
+            const afterImg = document.getElementById('afterImg');
+            const sliderHandle = document.getElementById('sliderHandle');
+
+            const slideMove = (clientX) => {
+                const boundingBox = slider.getBoundingClientRect();
+                const sliderWidth = boundingBox.width;
+                let offsetX = clientX - boundingBox.left;
+
+                // Restrict sliding within strict element bounds
+                if (offsetX < 0) offsetX = 0;
+                if (offsetX > sliderWidth) offsetX = sliderWidth;
+
+                const percentage = (offsetX / sliderWidth) * 100;
+                afterImg.style.width = `${percentage}%`;
+                sliderHandle.style.left = `${percentage}%`;
+            };
+
+            // Mouse Events
+            slider.addEventListener('mousemove', (e) => {
+                if(e.buttons === 1) slideMove(e.clientX);
+            });
+            slider.addEventListener('mousedown', (e) => slideMove(e.clientX));
+
+            // Touch Responsive Events
+            slider.addEventListener('touchmove', (e) => {
+                if(e.touches.length > 0) slideMove(e.touches[0].clientX);
+            });
+            slider.addEventListener('touchstart', (e) => {
+                if(e.touches.length > 0) slideMove(e.touches[0].clientX);
+            });
+
+            // 5. MODERN REUSABLE LIGHTBOX OVERLAY GALLERY
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxClose = document.getElementById('lightboxClose');
+
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const fullResolutionSrc = item.getAttribute('data-src');
+                    lightboxImg.setAttribute('src', fullResolutionSrc);
+                    lightbox.classList.add('active');
+                });
+            });
+
+            lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+            lightbox.addEventListener('click', (e) => {
+                if(e.target === lightbox) lightbox.classList.remove('active');
+            });
+
+            // 6. TRANSMISSION SUBMIT SIMULATION FOR QUOTE FORM
+            const quoteForm = document.getElementById('quoteForm');
+            quoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for reaching out, Noah will be in contact shortly with your free quote!');
+                quoteForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
